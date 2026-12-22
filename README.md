@@ -2,7 +2,7 @@
 
 一轮回答结束后，用**当前会话的模型**替你想好下一句：输入框里出现一行灰字，按一次 Enter 收下，再按一次才发送。
 
-> `dsh-nextline` 是 [mantonlove/dsh-saynext](https://github.com/mantonlove/dsh-saynext) 0.2.4 的二开分支（`0.2.5-fork.5`），只保留「下一句建议」，去掉了统计面板与上传。改动明细见 [FORK.md](FORK.md)。
+> `dsh-nextline` 是 [mantonlove/dsh-saynext](https://github.com/mantonlove/dsh-saynext) 0.2.4 的衍生版本（`1.0.0`），只保留「下一句建议」，去掉了统计面板与上传。改动明细见 [FORK.md](FORK.md)。
 
 ## 现在的样子
 
@@ -26,7 +26,7 @@ https://caprimoon.github.io/dsh-plugin-index/index.json
 也可以直接从仓库装（需要这台机器上已有可用的 pnpm / DSH 运行时）：
 
 ```
-dsh plugin add github:caprimoon/dsh-nextline#v0.2.5-fork.5
+dsh plugin add github:caprimoon/dsh-nextline#v1.0.0
 ```
 
 ## 配置怎么存

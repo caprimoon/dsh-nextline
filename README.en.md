@@ -2,7 +2,7 @@
 
 After a turn ends, the current session's model drafts what you are likely to say next: one line of ghost text in the composer. Enter takes it into the input; a second Enter sends it.
 
-> `dsh-nextline` is a fork of [mantonlove/dsh-saynext](https://github.com/mantonlove/dsh-saynext) 0.2.4 (version `0.2.5-fork.5`) that keeps only the next-line suggestion and drops the statistics panel and the feedback upload. See [FORK.md](FORK.md) for the details.
+> `dsh-nextline` derives from [mantonlove/dsh-saynext](https://github.com/mantonlove/dsh-saynext) 0.2.4 (version `1.0.0`) that keeps only the next-line suggestion and drops the statistics panel and the feedback upload. See [FORK.md](FORK.md) for the details.
 
 ## What it does
 
@@ -24,7 +24,7 @@ https://caprimoon.github.io/dsh-plugin-index/index.json
 Or install straight from the repository (needs a working pnpm / DSH runtime on the machine):
 
 ```
-dsh plugin add github:caprimoon/dsh-nextline#v0.2.5-fork.5
+dsh plugin add github:caprimoon/dsh-nextline#v1.0.0
 ```
 
 ## Where settings are stored

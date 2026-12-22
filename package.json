@@ -1,7 +1,7 @@
 {
   "name": "dsh-nextline",
-  "version": "0.2.5-fork.8",
-  "description": "Turn-end next-line suggestions for the DSH composer: the host drafts what you will likely say next, Enter takes it into the input, a second Enter sends it. Fork without the statistics panel or any upload.",
+  "version": "1.0.0",
+  "description": "Turn-end next-line suggestions for the DSH composer: the host drafts what you will likely say next, Enter takes it into the input, a second Enter sends it. No statistics panel and no upload; the candidate count and the generation model are configured on the bundle page.",
   "type": "module",
   "license": "MIT",
   "author": "caprimoon",
@@ -36,7 +36,8 @@
     "README.en.md",
     "CHANGELOG.md",
     "FORK.md",
-    "LICENSE"
+    "LICENSE",
+    "icon.svg"
   ],
   "engines": {
     "node": "^22.19 || >=24"
@@ -68,5 +69,6 @@
   "devDependencies": {
     "esbuild": "^0.25.12",
     "fake-indexeddb": "6.2.8"
-  }
+  },
+  "icon": "icon.svg"
 }

@@ -1,7 +1,7 @@
 # FORK.md — dsh-nextline 与上游的差异
 
 - 上游：`dsh-saynext@0.2.4` · https://github.com/mantonlove/dsh-saynext · 作者 manton
-- 本分支：`dsh-nextline`，版本 `0.2.5-fork.5`
+- 本分支：`dsh-nextline`，版本 `1.0.0`
 - 保持不变的内部标识（为了不丢已有配置与缓存）：加载器 entry id 仍是 `saynext`，设置命名空间 `saynext`，诊断日志与启动缓存目录、`DSH_SAYNEXT_TRACE` 环境变量名照旧。
 
 ## 1. 兼容性修复（0.2.4 基线，cordis 4）
