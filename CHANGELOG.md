@@ -2,6 +2,12 @@
 
 按版本倒序；只记对外可见的行为变化，不记内部重构细节。
 
+## 0.2.5-fork.5（本地二开分支）
+
+- 更名为 `dsh-nextline`：包名、客户端模块 id、bundle patch 的 module 名、配置区 key、仓库名与索引条目一并更新；加载器 entry id 仍是 `saynext`，已有配置、缓存与设置命名空间不受影响。
+- 清理文档：README / FORK.md 里不再出现本机绝对路径，删掉上游遗留的 `docs/feedback.md`（上传协议）与 `docs/evaluation.md`（基于已删除的统计数据）。
+- README 补上安装方式（索引条目 / `github:caprimoon/dsh-nextline#v0.2.5-fork.5`）。
+
 ## 0.2.5-fork.4（本地二开分支）
 
 - 删除「建议统计」：会话视图不再有该页签，`conversation.view` 注册已移除；本机也不再记录 rounds/performance（`STATS_ENABLED = false`），NextLine 不再写对照数据。

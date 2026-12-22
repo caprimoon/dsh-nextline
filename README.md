@@ -1,17 +1,33 @@
-# dsh-saynext（本地二开分支）
+# dsh-nextline
 
 一轮回答结束后，用**当前会话的模型**替你想好下一句：输入框里出现一行灰字，按一次 Enter 收下，再按一次才发送。
 
-> 这是 `F:\moon\AI测试\dsh-saynext` 的二开分支（`0.2.5-fork.4`），上游为 [mantonlove/dsh-saynext](https://github.com/mantonlove/dsh-saynext) 0.2.4。与上游的差异见 [FORK.md](FORK.md)。
+> `dsh-nextline` 是 [mantonlove/dsh-saynext](https://github.com/mantonlove/dsh-saynext) 0.2.4 的二开分支（`0.2.5-fork.5`），只保留「下一句建议」，去掉了统计面板与上传。改动明细见 [FORK.md](FORK.md)。
 
 ## 现在的样子
 
 - **只做建议**：灰字建议、Tab 切换候选、Enter 收下、前缀续写，行为与上游一致。
-- **没有「建议统计」**：会话视图里不再有统计页签，本机也不再记录任何轮次对照数据。
-- **没有上传**：收件地址已置空，「上传对话片段给作者」及其开关、问询条全部删除；插件不向任何第三方发送数据。
-- **配置区在插件详情页**：Plugins → dsh-saynext 的详情页，描述下方。
+- **没有统计面板**：会话视图里没有统计页签，本机也不记录任何轮次对照数据。
+- **没有上传**：上游的收件地址已移除，上传开关、隐私分区、问询条全部删除；插件不向任何第三方发送数据。
+- **配置区在插件详情页**：Plugins → dsh-nextline 的详情页，描述下方。
   - **生成模型**：默认「跟随当前会话模型」（复用会话的模型与请求头，不重读上下文）；也可固定 `provider` + `model`。
   - **建议条数**：1~5，默认 2。宿主按它切候选，提示词最后一句跟着变。
+
+## 安装
+
+在 DSH 里用本机插件索引（含本插件）即可找到：
+
+```
+https://caprimoon.github.io/dsh-plugin-index/index.json
+```
+
+添加方式：**Plugins → Discover → Add index source**，搜 `dsh-nextline`。
+
+也可以直接从仓库装（需要这台机器上已有可用的 pnpm / DSH 运行时）：
+
+```
+dsh plugin add github:caprimoon/dsh-nextline#v0.2.5-fork.5
+```
 
 ## 配置怎么存
 
@@ -19,7 +35,7 @@
 
 ```yaml
 - id: saynext
-  name: dsh-saynext
+  name: dsh-nextline
   config:
     nCandidates: 2
     modelSource: session   # session | fixed
@@ -32,14 +48,12 @@
 ## 数据与隐私
 
 - 一次生成会把本会话最近的对话摘要发给你在 DSH 里为该会话配置的模型提供方；这与会话本身使用同一套凭据和条款。
-- 建议文本只经宿主下发的 `saynext.hint` 传给界面，不写入项目目录，不落盘到设置文件（仅镜像到 `~/.dsh/saynext/cache.json`，权限 0600）。
-- 诊断日志 `~/.dsh/saynext/trace.log` 只记会话号、回合号、模型与状态行，不记正文；`DSH_SAYNEXT_TRACE=0` 可关闭。
+- 建议文本只经宿主下发的一条内部配置通道传给界面，不写入项目目录，也不往设置文件里写正文；宿主另存一份启动缓存，供重启后立即显示。
+- 诊断日志只记会话号、回合号、模型与状态行，不记正文；设环境变量 `DSH_SAYNEXT_TRACE=0` 可关闭。
 
-## 常用命令
+## 开发
 
-```bash
-# 宿主修改要重启 DSH；只改 lib/client.js 时刷新窗口即可
-npm install --no-save fake-indexeddb   # 如需跑测试
-```
+- 宿主侧（`lib/index.js`）改完要重启 DSH；只改界面侧（`lib/client.js`）刷新窗口即可。
+- 仓库没有提交构建产物以外的额外依赖，`lib/client.js` 即运行时文件。
 
 许可：MIT（沿用上游）。

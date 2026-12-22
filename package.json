@@ -1,6 +1,6 @@
 {
-  "name": "dsh-saynext",
-  "version": "0.2.5-fork.4",
+  "name": "dsh-nextline",
+  "version": "0.2.5-fork.5",
   "description": "Turn-end next-line suggestions for the DSH composer: the host drafts what you will likely say next, Enter takes it into the input, a second Enter sends it. Fork without the statistics panel or any upload.",
   "type": "module",
   "license": "MIT",
@@ -15,11 +15,11 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/caprimoon/dsh-saynext.git"
+    "url": "git+https://github.com/caprimoon/dsh-nextline.git"
   },
-  "homepage": "https://github.com/caprimoon/dsh-saynext#readme",
+  "homepage": "https://github.com/caprimoon/dsh-nextline#readme",
   "bugs": {
-    "url": "https://github.com/caprimoon/dsh-saynext/issues"
+    "url": "https://github.com/caprimoon/dsh-nextline/issues"
   },
   "main": "lib/index.js",
   "exports": {
