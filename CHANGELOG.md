@@ -2,6 +2,10 @@
 
 按版本倒序；只记对外可见的行为变化，不记内部重构细节。
 
+## 0.2.5-fork.6（本地二开分支）
+
+- 市场卡片显示名改为 `Nextline 下一句建议` / `Nextline next-line suggestions`（`locale/*.json` 的 `meta.title`），与仓库名 `dsh-nextline` 对齐；描述同步说明本分支不带统计面板、不上传。
+
 ## 0.2.5-fork.5（本地二开分支）
 
 - 更名为 `dsh-nextline`：包名、客户端模块 id、bundle patch 的 module 名、配置区 key、仓库名与索引条目一并更新；加载器 entry id 仍是 `saynext`，已有配置、缓存与设置命名空间不受影响。
