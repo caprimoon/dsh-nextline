@@ -4,3 +4,5 @@ backup-0.2.4-fork/
 *.log
 *.tmp
 .DS_Store
+.*.mjs
+icon-preview.png

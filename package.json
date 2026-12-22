@@ -1,6 +1,6 @@
 {
   "name": "dsh-nextline",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Turn-end next-line suggestions for the DSH composer: the host drafts what you will likely say next, Enter takes it into the input, a second Enter sends it. No statistics panel and no upload; the candidate count and the generation model are configured on the bundle page.",
   "type": "module",
   "license": "MIT",
