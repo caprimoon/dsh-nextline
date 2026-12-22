@@ -2,6 +2,10 @@
 
 按版本倒序；只记对外可见的行为变化，不记内部重构细节。
 
+## 0.2.5-fork.7（本地二开分支）
+
+- 配置区标题与插件行标签从 `SayNext` 改为 `Nextline`，与包名/仓库名一致；内部标识（entry id、设置命名空间、DOM 属性、本地存储键）保持不变，已有配置和缓存不受影响。
+
 ## 0.2.5-fork.6（本地二开分支）
 
 - 市场卡片显示名改为 `Nextline 下一句建议` / `Nextline next-line suggestions`（`locale/*.json` 的 `meta.title`），与仓库名 `dsh-nextline` 对齐；描述同步说明本分支不带统计面板、不上传。
