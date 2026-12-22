@@ -1,6 +1,6 @@
 {
   "name": "dsh-nextline",
-  "version": "0.2.5-fork.7",
+  "version": "0.2.5-fork.8",
   "description": "Turn-end next-line suggestions for the DSH composer: the host drafts what you will likely say next, Enter takes it into the input, a second Enter sends it. Fork without the statistics panel or any upload.",
   "type": "module",
   "license": "MIT",
