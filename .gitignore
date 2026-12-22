@@ -1,0 +1,6 @@
+node_modules/
+backup-0.2.4-fork/
+.ptc-*
+*.log
+*.tmp
+.DS_Store

@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "SayNext next-line suggestions",
+    "description": "After a turn ends, the current session's model drafts what you will likely say next: shown as ghost text, Enter takes it into the input, a second Enter sends it. The bundle page controls the candidate count (1-5, default 2) and the generation model (the session model by default). This fork has no statistics panel and uploads nothing to any third party."
+  }
+}
