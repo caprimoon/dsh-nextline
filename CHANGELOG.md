@@ -2,6 +2,12 @@
 
 按版本倒序；只记对外可见的行为变化，不记内部重构细节。
 
+## 1.0.2
+
+- 修「升到 dsh 0.4.0-alpha.1 后插件不工作」：`dsh.engines.dsh` 的上限原本是 `<0.4.0-0`，而 semver 里 `0.4.0-alpha.1` 大于 `0.4.0-0`，于是整条 bundle 被版本门拒绝——插件行不再激活，`hint` 写入落空（trace 里 `No configurable plugin entry "saynext"`），建议自然出不来。
+- 版本区间改为 `>=0.2.0-rc.2 <0.4.0-0 || >=0.4.0-alpha.0 <0.5.0-0`，`peerDependencies` 的 `@deepseek-ai/dsh-llm` 同步放宽，0.2/0.3 与 0.4.0-alpha.x 都能装。
+- 0.4.0 的接口已逐项核对，宿主与界面代码无需改动：`ctx.sessions`（SessionStore）、`session/event` + `turn/end{reason.kind:'completed'}`、`ctx.llm.stream()` / `resolveModelInfo()`、`session.requestHeader()?.config`、`ctx.settings.update()` 的 volatile 字段规则、`commands.register({input:{hint}})handler({agent,rawInput})`、客户端 `ctx.slots.inject` + `conversation.input.overlay` / `plugins.bundle.config`（key = 包名 `dsh-nextline`）、`[data-composer-card]` / `[data-composer-placeholder]` 锚点全部仍在。
+
 ## 1.0.1
 
 - 修「切会话后建议消失」：宿主之前用「载荷里带 text」判定旧格式明文，而本分支自己的载荷同样带 text，于是**每次插件热重载都会丢弃全部缓存建议并回写空载荷**（trace 里 `discard legacy cached hint` 出现了 15 次）。现在改为只把缺少 `nCandidates`/`modelSource` 顶层字段的旧载荷当 legacy；重载后从本机镜像恢复建议（trace 写 `restored N cached suggestion(s)`），并在宿主重组结束后退避重发一次。

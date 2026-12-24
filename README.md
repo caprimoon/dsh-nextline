@@ -4,6 +4,8 @@
 
 > `dsh-nextline` 是 [mantonlove/dsh-saynext](https://github.com/mantonlove/dsh-saynext) 0.2.4 的衍生版本（`1.0.0`），只保留「下一句建议」，去掉了统计面板与上传。改动明细见 [FORK.md](FORK.md)。
 
+> 兼容 `dsh 0.2.0-rc.2 ~ 0.3.x` 与 `0.4.0-alpha.x`（`engines.dsh` 已放开到 `<0.5.0-0`，1.0.2 起）。
+
 ## 现在的样子
 
 - **只做建议**：灰字建议、Tab 切换候选、Enter 收下、前缀续写，行为与上游一致。
@@ -26,7 +28,7 @@ https://caprimoon.github.io/dsh-plugin-index/index.json
 也可以直接从仓库装（需要这台机器上已有可用的 pnpm / DSH 运行时）：
 
 ```
-dsh plugin add github:caprimoon/dsh-nextline#v1.0.0
+dsh plugin add github:caprimoon/dsh-nextline#v1.0.2
 ```
 
 ## 配置怎么存
